@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Dashboard - Personal Focus & Productivity Hub</title>
+    <meta name="description" content="A premium, glassmorphism-styled personal workspace dashboard featuring a real-time greeting, custom focus timer, dynamic to-do list, and customizable quick links.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dark-mode">
+    <!-- Ambient Background Gradients -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="dashboard-container">
+        <!-- HEADER SECTION -->
+        <header class="dashboard-header glass-card">
+            <div class="greeting-wrapper">
+                <h1 id="greeting-text" class="greeting-title">
+                    <span id="greeting-hello">Good day</span>, 
+                    <span id="greeting-name" class="editable-name" contenteditable="true" title="Click to edit name" spellcheck="false">Guest</span>
+                </h1>
+                <p id="dashboard-date" class="date-subtitle">Wednesday, July 15, 2026</p>
+            </div>
+            
+            <div class="header-controls">
+                <div class="clock-display" id="clock-display" title="Current Time">00:00:00</div>
+                <button id="theme-toggle-btn" class="icon-btn theme-toggle-btn" aria-label="Toggle light/dark theme">
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT GRID -->
+        <main class="dashboard-grid">
+            
+            <!-- LEFT COLUMN: FOCUS TIMER & QUICK LINKS -->
+            <div class="grid-column left-column">
+                
+                <!-- FOCUS TIMER CARD -->
+                <section class="dashboard-card glass-card focus-timer-card" id="focus-timer-section">
+                    <div class="card-header">
+                        <div class="header-title">
+                            <i class="fa-solid fa-hourglass-half card-icon"></i>
+                            <h2>Focus Timer</h2>
+                        </div>
+                        <div class="timer-settings">
+                            <button id="timer-settings-btn" class="icon-btn" title="Adjust focus duration" aria-label="Adjust focus duration">
+                                <i class="fa-solid fa-sliders"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="timer-display-wrapper">
+                        <!-- Circular Progress Bar -->
+                        <div class="progress-ring-container">
+                            <svg class="progress-ring" width="220" height="220">
+                                <circle class="progress-ring-bg" stroke="var(--border-color)" stroke-width="8" fill="transparent" r="95" cx="110" cy="110"/>
+                                <circle id="progress-ring-bar" class="progress-ring-bar" stroke="var(--accent-primary)" stroke-width="8" fill="transparent" r="95" cx="110" cy="110"/>
+                            </svg>
+                            <div class="timer-time" id="timer-time">25:00</div>
+                        </div>
+                    </div>
+
+                    <!-- Slider Panel for custom minutes (toggled via settings button) -->
+                    <div id="timer-settings-panel" class="timer-settings-panel hidden">
+                        <label for="timer-minutes-input" class="settings-label">Focus Duration (minutes): <span id="settings-minutes-val">25</span></label>
+                        <input type="range" id="timer-minutes-input" min="1" max="60" value="25" class="range-slider">
+                    </div>
+
+                    <div class="timer-controls">
+                        <button id="timer-start-btn" class="btn btn-primary" aria-label="Start timer">
+                            <i class="fa-solid fa-play"></i> Start
+                        </button>
+                        <button id="timer-pause-btn" class="btn btn-secondary hidden" aria-label="Pause timer">
+                            <i class="fa-solid fa-pause"></i> Pause
+                        </button>
+                        <button id="timer-reset-btn" class="btn btn-outline" aria-label="Reset timer">
+                            <i class="fa-solid fa-rotate-left"></i> Reset
+                        </button>
+                    </div>
+                </section>
+
+                <!-- QUICK LINKS CARD -->
+                <section class="dashboard-card glass-card quick-links-card" id="quick-links-section">
+                    <div class="card-header">
+                        <div class="header-title">
+                            <i class="fa-solid fa-bookmark card-icon"></i>
+                            <h2>Quick Links</h2>
+                        </div>
+                        <button id="add-link-btn" class="icon-btn" title="Add favorite link" aria-label="Add favorite link">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+
+                    <!-- Add Link Form (toggled or modal style) -->
+                    <form id="add-link-form" class="add-link-form hidden">
+                        <div class="input-group">
+                            <input type="text" id="link-title-input" placeholder="Title" required spellcheck="false">
+                            <input type="url" id="link-url-input" placeholder="URL (https://...)" required spellcheck="false">
+                        </div>
+                        <div class="form-buttons">
+                            <button type="submit" class="btn btn-small btn-primary">Add</button>
+                            <button type="button" id="cancel-link-btn" class="btn btn-small btn-outline">Cancel</button>
+                        </div>
+                    </form>
+
+                    <div id="quick-links-container" class="quick-links-grid">
+                        <!-- Custom links injected dynamically -->
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- RIGHT COLUMN: TO-DO LIST -->
+            <div class="grid-column right-column">
+                
+                <!-- TO-DO LIST CARD -->
+                <section class="dashboard-card glass-card todo-card" id="todo-section">
+                    <div class="card-header">
+                        <div class="header-title">
+                            <i class="fa-solid fa-list-check card-icon"></i>
+                            <h2>To-Do List</h2>
+                        </div>
+                        <div class="todo-header-controls">
+                            <!-- Sort Filter -->
+                            <div class="sort-wrapper">
+                                <label for="todo-sort-select" class="sr-only">Sort Tasks</label>
+                                <select id="todo-sort-select" class="sort-select" title="Sort tasks" aria-label="Sort tasks">
+                                    <option value="date-new">Newest First</option>
+                                    <option value="date-old">Oldest First</option>
+                                    <option value="alphabetical">Alphabetical</option>
+                                    <option value="status">Active First</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Task Input Form -->
+                    <form id="todo-form" class="todo-form">
+                        <div class="todo-input-wrapper">
+                            <input type="text" id="todo-input" placeholder="Write down a task..." required spellcheck="false" autocomplete="off">
+                            <button type="submit" id="todo-add-btn" class="btn btn-primary" aria-label="Add task">
+                                <i class="fa-solid fa-plus"></i> Add
+                            </button>
+                        </div>
+                        <p id="todo-error-msg" class="error-msg hidden">Task already exists!</p>
+                    </form>
+
+                    <!-- Task Stats -->
+                    <div class="todo-stats">
+                        <span id="todo-stats-completed">0 of 0 completed</span>
+                        <button id="todo-clear-completed-btn" class="text-btn hidden">Clear completed</button>
+                    </div>
+
+                    <!-- Task List Container -->
+                    <div class="todo-list-wrapper">
+                        <ul id="todo-list" class="todo-list">
+                            <!-- Tasks injected dynamically -->
+                        </ul>
+                    </div>
+                </section>
+
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Edit Task Modal -->
+    <div id="edit-task-modal" class="modal-overlay hidden">
+        <div class="modal-content glass-card">
+            <h3>Edit Task</h3>
+            <form id="edit-task-form">
+                <input type="text" id="edit-task-input" required spellcheck="false" autocomplete="off">
+                <div class="modal-buttons">
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                    <button type="button" id="close-edit-modal-btn" class="btn btn-outline">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Web Audio Synthesizer Toggle / Setup message -->
+    <audio id="timer-end-audio" preload="auto"></audio>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
